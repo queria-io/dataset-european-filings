@@ -1,7 +1,7 @@
 import unittest
 from datetime import date
 
-from pipelines.european_filings import fact_rows, period, unit_name, units
+from pipelines.european_filings import fact_rows, period, taxonomy, unit_name, units
 
 NAMESPACES = {
     "ifrs-full": "https://xbrl.ifrs.org/taxonomy/2024-03-27/ifrs-full",
@@ -29,6 +29,11 @@ class EuropeanFilingsTest(unittest.TestCase):
         self.assertEqual(unit_name("ISO4217:EUR", NAMESPACES), "EUR")
         self.assertEqual(unit_name("ISO4217:EUR/xbrli:shares", NAMESPACES), "EUR/shares")
 
+    def test_taxonomy_of_old_filings_is_written_with_http(self):
+        self.assertEqual(taxonomy("http://xbrl.ifrs.org/taxonomy/2019-03-27/ifrs-full"), "ifrs-full")
+        self.assertEqual(taxonomy("https://xbrl.ifrs.org/taxonomy/2024-03-27/ifrs-full"), "ifrs-full")
+        self.assertEqual(taxonomy("http://example.com/abc"), "extension")
+
     def test_facts(self):
         document = {
             "documentInfo": {"namespaces": NAMESPACES},
@@ -43,15 +48,17 @@ class EuropeanFilingsTest(unittest.TestCase):
         self.assertEqual((first["taxonomy"], first["tag"], first["value"], first["dimensions"]), ("ifrs-full", "Revenue", 6949000000.0, None))
         self.assertEqual((second["taxonomy"], second["dimensions"]), ("extension", '{"abc:Axis": "abc:Member"}'))
 
-    def test_units_put_the_latest_filing_of_each_company_first(self):
+    def test_units_put_the_latest_filing_of_each_company_and_month_first(self):
         rows = [
             filing("a24", "A", "2024-12-31", "2025-05-01"),
             filing("a25-old", "A", "2025-12-31", "2026-04-01"),
             filing("a25-new", "A", "2025-12-31", "2026-05-01"),
-            filing("b23", "B", "2023-12-31", "2024-05-01"),
+            filing("b23-q3", "B", "2023-09-30", "2023-11-01"),
+            filing("b22", "B", "2022-12-31", "2023-05-01"),
+            filing("b21", "B", "2021-12-31", "2022-05-01"),
             filing("c25", "C", "2025-12-31", "2026-05-01", json_url=None),
         ]
-        self.assertEqual(list(units(rows)), ["a25-new", "b23", "a24"])
+        self.assertEqual(list(units(rows)), ["a25-new", "b23-q3", "b22", "a24", "b21"])
 
 
 if __name__ == "__main__":
