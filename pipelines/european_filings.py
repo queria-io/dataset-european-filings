@@ -2,7 +2,7 @@
 
 1. 一覧: 期末の年ごとの索引（/indexes/filings-<年>.json）を毎回すべて取り、data/filings.parquet に書く
 2. 値: 報告書ごとの xBRL-JSON から数値だけを取り出し、european_filings._source.facts に入れる。
-   取得の単位は報告書（fxo_id）で、版は索引の sha256。sha256 が変わらない報告書は取り直さない
+   取得の単位は報告書（fxo_id）で、バージョンは索引の sha256。sha256 が変わらない報告書は取り直さない
 
 配布元は 1 件の応答に数十秒かかることがあり、robots.txt は要求の間を 2 秒空けるよう求めている。1 件ずつ取得し、
 MAX_MINUTES 分を超えたら残りを次の回に回す。会社ごとの最新の報告書から先に取得する。
@@ -11,7 +11,7 @@ MAX_MINUTES 分を超えたら残りを次の回に回す。会社ごとの最�
 
 EUROPEAN_FILINGS_RAW に、取得済みの <sha256>.json.gz を置いたフォルダを指定すると、そのファイルは取得せずに読む。
 
-データソース: filings.xbrl.org（XBRL International） https://filings.xbrl.org/
+取得元: filings.xbrl.org（XBRL International） https://filings.xbrl.org/
 """
 
 import gzip
@@ -96,7 +96,7 @@ def fetch_filings() -> list[dict]:
 
 
 def units(rows: list[dict]) -> dict[str, str]:
-    """取得する報告書と版。会社ごとの最新の期末を先に、それぞれ新しい順に並べる。
+    """取得する報告書とバージョン。会社ごとの最新の期末を先に、それぞれ新しい順に並べる。
 
     同じ会社・同じ期末の報告書（言語違い・出し直し）は、配布元が最後に処理した 1 件だけにする。
     """
