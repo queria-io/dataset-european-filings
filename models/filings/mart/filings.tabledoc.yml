@@ -1,0 +1,116 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: 報告書の一覧
+  en: Filings
+description:
+  ja: |-
+    年次報告書の一覧です。1 行が 1 件です。言語違いや出し直しの報告書は、それぞれ 1 行あります。
+
+    値を取得していない報告書は period_end が NULL です。同じ会社・同じ期末の報告書が複数あるときは、配布元が最後に処理した 1 件の値だけを取得します。
+  en: |-
+    List of annual reports. One row is one report. Versions in other languages and resubmissions each have their own row.
+
+    period_end is NULL for reports whose values have not been retrieved. When a company has several reports for the same period end, only the values of the one the source processed last are retrieved.
+primary_key: [filing_id]
+sources: [esef-index, xbrl-json]
+columns:
+  - name: filing_id
+    title:
+      ja: 報告書の ID
+      en: Filing ID
+    description:
+      ja: 配布元が付けた ID。LEI・期末・国などをつないだもの
+      en: ID assigned by the source, combining the LEI, period end, country and so on
+  - name: lei
+    title:
+      ja: LEI
+      en: LEI
+    description:
+      ja: 会社の ID。20 桁の取引主体識別子
+      en: 20-character Legal Entity Identifier of the company
+  - name: name
+    title:
+      ja: 会社名
+      en: Company name
+  - name: country_code
+    title:
+      ja: 国
+      en: Country
+    description:
+      ja: 報告書を届け出た国（ISO 3166-1 の 2 文字）。本社や登記の国とは違うことがあります
+      en: Country where the report was filed (2 letters of ISO 3166-1). It can differ from the country of the head office or registration
+    entity: country
+    dimension: categorical
+  - name: period_end
+    title:
+      ja: 期末
+      en: Period end
+    description:
+      ja: 報告書の貸借対照表の日付
+      en: Date of the balance sheet in the report
+  - name: listed_period_end
+    title:
+      ja: 一覧の期末
+      en: Period end in the index
+    description:
+      ja: 配布元の一覧にある期末。1 年先の日付など、報告書の中身と違うことがあります
+      en: Period end given in the index of the source. It can differ from the content of the report, for example by one year
+  - name: added_at
+    title:
+      ja: 登録日時
+      en: Added at
+    description:
+      ja: 配布元が一覧に登録した日時（UTC）。会社が公表した日時ではありません
+      en: Date and time the source added the report to its index (UTC), not when the company published it
+  - name: processed_at
+    title:
+      ja: 処理日時
+      en: Processed at
+    description:
+      ja: 配布元が検査と変換をした日時（UTC）
+      en: Date and time the source validated and converted the report (UTC)
+  - name: error_count
+    title:
+      ja: 検査のエラーの数
+      en: Validation errors
+  - name: warning_count
+    title:
+      ja: 検査の警告の数
+      en: Validation warnings
+  - name: inconsistency_count
+    title:
+      ja: 計算の不一致の数
+      en: Calculation inconsistencies
+    description:
+      ja: 合計と内訳が合わない箇所の数
+      en: Number of places where a total does not match its components
+  - name: source_url
+    title:
+      ja: 報告書のページ
+      en: Filing page
+  - name: viewer_url
+    title:
+      ja: ビューアー
+      en: Viewer
+    description:
+      ja: 値の付いた報告書をブラウザで読むページ
+      en: Page to read the tagged report in a browser
+  - name: document_url
+    title:
+      ja: 報告書の本文
+      en: Report document
+  - name: package_url
+    title:
+      ja: 報告書の zip
+      en: Report package (zip)
+  - name: json_url
+    title:
+      ja: xBRL-JSON
+      en: xBRL-JSON
+  - name: source_sha256
+    title:
+      ja: 取得元の SHA-256
+      en: SHA-256 of the source
+    description:
+      ja: 配布元の一覧にある、報告書のファイルの値
+      en: Value for the report file given in the index of the source

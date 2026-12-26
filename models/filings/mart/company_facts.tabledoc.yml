@@ -1,0 +1,103 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: XBRL の値
+  en: XBRL facts
+description:
+  ja: |-
+    年次報告書に XBRL で書かれた数値の全部です。1 行が、1 件の報告書の 1 科目・1 単位・1 期間・1 内訳の値です。
+
+    - 会社全体の値は dimensions が NULL の行です。セグメントや資本の内訳は dimensions に入っています
+    - 会社が独自に作った科目は taxonomy が extension です。同じ名前でも、会社によって意味が違うことがあります
+    - 文章の値（注記など）は含めていません
+  en: |-
+    All numeric values tagged in XBRL in the annual reports. One row is the value for one concept, unit, period and breakdown in one report.
+
+    - Rows with a NULL dimensions are values for the whole company. Segments and components of equity are given in dimensions
+    - Concepts created by the company have extension in taxonomy. The same name can mean different things in different companies
+    - Text values such as notes are not included
+primary_key: [filing_id, taxonomy, tag, unit, period_start, period_end, dimensions, value]
+sources: [esef-index, xbrl-json]
+columns:
+  - name: lei
+    title:
+      ja: LEI
+      en: LEI
+    description:
+      ja: 会社の ID。20 桁の取引主体識別子
+      en: 20-character Legal Entity Identifier of the company
+  - name: filing_id
+    title:
+      ja: 報告書の ID
+      en: Filing ID
+    description:
+      ja: 配布元が付けた ID。LEI・期末・国などをつないだもの。filings と結合します
+      en: ID assigned by the source, combining the LEI, period end, country and so on. Joins to filings
+  - name: taxonomy
+    title:
+      ja: 科目の体系
+      en: Taxonomy
+    description:
+      ja: ifrs-full（IFRS の科目）か extension（会社が独自に作った科目）
+      en: ifrs-full (IFRS concepts) or extension (concepts created by the company)
+    dimension: categorical
+  - name: tag
+    title:
+      ja: 科目
+      en: Concept
+    description:
+      ja: XBRL の要素の名前。例は Revenue
+      en: Name of the XBRL element, such as Revenue
+  - name: unit
+    title:
+      ja: 単位
+      en: Unit
+    description:
+      ja: 通貨（EUR・GBP など）、shares、1 株当たりの値は EUR/shares など
+      en: Currency (EUR, GBP and so on), shares, or EUR/shares and so on for per-share values
+    dimension: categorical
+  - name: period_start
+    title:
+      ja: 期間の始まり
+      en: Period start
+    description:
+      ja: 時点の値は NULL
+      en: NULL for values at a point in time
+  - name: period_end
+    title:
+      ja: 期間の終わり
+      en: Period end
+    description:
+      ja: 時点の値は、その日
+      en: For values at a point in time, that date
+  - name: value
+    title:
+      ja: 値
+      en: Value
+    description:
+      ja: 符号と桁は報告書のまま
+      en: Sign and scale as reported
+  - name: decimals
+    title:
+      ja: 精度
+      en: Precision
+    description:
+      ja: 正しい桁。-6 なら百万の単位まで。NULL は丸めていない値
+      en: Accurate digits. -6 means accurate to the million. NULL means not rounded
+  - name: dimensions
+    title:
+      ja: 内訳
+      en: Dimensions
+    description:
+      ja: 軸とメンバーの組の JSON。接頭辞は報告書ごとに違います
+      en: JSON of axis and member pairs. Prefixes differ by report
+  - name: source_url
+    title:
+      ja: 報告書のページ
+      en: Filing page
+  - name: source_sha256
+    title:
+      ja: 取得元の SHA-256
+      en: SHA-256 of the source
+    description:
+      ja: 配布元の一覧にある、報告書のファイルの値
+      en: Value for the report file given in the index of the source
