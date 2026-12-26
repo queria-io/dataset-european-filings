@@ -44,7 +44,7 @@ EXCLUDED_COUNTRIES = {"UA"}
 LEI_SCHEME = "http://standards.iso.org/iso/17442"
 CURRENCY = "http://www.xbrl.org/2003/iso4217"
 INSTANCE = "http://www.xbrl.org/2003/instance"
-# 2020 年ごろまでの報告書は http、その後は https で書いている
+# 期末が 2022 年ごろまでの報告書は http、その後は https で書いている
 IFRS = ("http://xbrl.ifrs.org/taxonomy/", "https://xbrl.ifrs.org/taxonomy/")
 # 値の意味を分けない項目。これ以外の dimensions は、セグメントなどの内訳を表す
 CORE_DIMENSIONS = {"concept", "entity", "period", "unit", "noteId"}
