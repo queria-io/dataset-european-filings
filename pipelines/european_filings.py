@@ -5,7 +5,7 @@
    取得の単位は報告書（fxo_id）で、バージョンは索引の sha256。sha256 が変わらない報告書は取り直さない
 
 配布元は 1 件の応答に数十秒かかることがあり、robots.txt は要求の間を 2 秒空けるよう求めている。1 件ずつ取得し、
-MAX_MINUTES 分を超えたら残りを次の回に回す。会社ごとの最新の報告書から先に取得する。
+MAX_MINUTES 分を超えたら残りを次の回に回す。会社ごと・期末の月ごとの最新の報告書から先に取得する。
 
 ウクライナの報告書は、上場していない会社が大半で、会社の ID も LEI ではないため、取得しない。
 
@@ -44,7 +44,8 @@ EXCLUDED_COUNTRIES = {"UA"}
 LEI_SCHEME = "http://standards.iso.org/iso/17442"
 CURRENCY = "http://www.xbrl.org/2003/iso4217"
 INSTANCE = "http://www.xbrl.org/2003/instance"
-IFRS = "https://xbrl.ifrs.org/taxonomy/"
+# 期末が 2022 年ごろまでの報告書は http、その後は https で書いている
+IFRS = ("http://xbrl.ifrs.org/taxonomy/", "https://xbrl.ifrs.org/taxonomy/")
 # 値の意味を分けない項目。これ以外の dimensions は、セグメントなどの内訳を表す
 CORE_DIMENSIONS = {"concept", "entity", "period", "unit", "noteId"}
 
@@ -96,7 +97,9 @@ def fetch_filings() -> list[dict]:
 
 
 def units(rows: list[dict]) -> dict[str, str]:
-    """取得する報告書とバージョン。会社ごとの最新の期末を先に、それぞれ新しい順に並べる。
+    """取得する報告書とバージョン。会社ごと・期末の月ごとの最新を先に、それぞれ新しい順に並べる。
+
+    四半期や半期の報告書も出す会社があり、年次の報告書がどれかは索引から分からない。月ごとに最新を取れば、年次の報告書も入る。
 
     同じ会社・同じ期末の報告書（言語違い・出し直し）は、配布元が最後に処理した 1 件だけにする。
     """
@@ -105,10 +108,11 @@ def units(rows: list[dict]) -> dict[str, str]:
     for row in newest:
         picked.setdefault((row["lei"], row["period_end"]), row)
     ordered = sorted(picked.values(), key=lambda row: row["period_end"], reverse=True)
-    latest: dict[str, str] = {}
+    latest: dict[tuple, str] = {}
     for row in ordered:
-        latest.setdefault(row["lei"], row["fxo_id"])
-    ordered.sort(key=lambda row: latest[row["lei"]] != row["fxo_id"])  # 安定なので、新しい順のまま
+        latest.setdefault((row["lei"], row["period_end"][5:7]), row["fxo_id"])
+    first = set(latest.values())
+    ordered.sort(key=lambda row: row["fxo_id"] not in first)  # 安定なので、新しい順のまま
     return {row["fxo_id"]: row["sha256"] for row in ordered}
 
 
