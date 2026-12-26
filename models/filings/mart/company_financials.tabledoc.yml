@@ -1,0 +1,234 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: 年次の財務
+  en: Annual financials
+description:
+  ja: |-
+    会社の年次の財務を、1 行に 1 社の 1 決算期で並べた表です。金額は、会社が報告した通貨です。
+
+    - 値は、期末ごとに最後に処理された報告書のものです。翌年の報告書で直された前期の値は使っていません
+    - 期間の値は、300〜400 日の期間のものだけです。決算期を変えた年などは NULL になります
+    - 科目や符号の付け方の誤りは直していません。source_url の報告書で確かめてください
+  en: |-
+    Annual financials with one row per company and fiscal period. Amounts are in the currency the company reported.
+
+    - Values come from the last processed report for each period end. Prior-year values restated in the next report are not used
+    - Values over a period are only those covering 300 to 400 days, so they are NULL for years such as when the fiscal year changed
+    - Errors in concepts or signs made by companies are not corrected. Check the report at source_url
+primary_key: [lei, period_end]
+sources: [esef-index, xbrl-json]
+columns:
+  - name: lei
+    title:
+      ja: LEI
+      en: LEI
+    description:
+      ja: 会社の ID。20 桁の取引主体識別子
+      en: 20-character Legal Entity Identifier of the company
+  - name: name
+    title:
+      ja: 会社名
+      en: Company name
+  - name: country_code
+    title:
+      ja: 国
+      en: Country
+    description:
+      ja: 報告書を届け出た国（ISO 3166-1 の 2 文字）。本社や登記の国とは違うことがあります
+      en: Country where the report was filed (2 letters of ISO 3166-1). It can differ from the country of the head office or registration
+    entity: country
+    dimension: categorical
+  - name: period_start
+    title:
+      ja: 期首
+      en: Beginning of period
+  - name: period_end
+    title:
+      ja: 期末
+      en: Period end
+    description:
+      ja: 報告書の貸借対照表の日付
+      en: Date of the balance sheet in the report
+  - name: accounting_standard
+    title:
+      ja: 会計基準
+      en: Accounting standard
+    description:
+      ja: すべて ifrs-full（IFRS）。us_filings の company_financials と同じ書き方
+      en: Always ifrs-full (IFRS), written the same way as in company_financials of us_filings
+    dimension: categorical
+  - name: currency
+    title:
+      ja: 通貨
+      en: Currency
+    description:
+      ja: 金額の通貨（EUR、GBP、SEK など）
+      en: Currency of the amounts (EUR, GBP, SEK and so on)
+    dimension: categorical
+  - name: total_assets
+    title:
+      ja: 総資産
+      en: Total assets
+    description:
+      ja: Assets。無ければ EquityAndLiabilities。どちらも無く、固定資産と流動資産の和が資本と負債の和に合うときは、その和
+      en: Assets, or EquityAndLiabilities if absent. If neither is reported and non-current plus current assets match equity plus liabilities, that sum
+  - name: current_assets
+    title:
+      ja: 流動資産
+      en: Current assets
+  - name: total_liabilities
+    title:
+      ja: 負債合計
+      en: Total liabilities
+    description:
+      ja: 会社が Liabilities の要素に付けた値。負債の一部だけに付けている会社がある
+      en: Value the company attached to the Liabilities element. Some companies attach it to only part of the liabilities
+  - name: current_liabilities
+    title:
+      ja: 流動負債
+      en: Current liabilities
+  - name: net_assets
+    title:
+      ja: 純資産
+      en: Net assets
+    description:
+      ja: 非支配持分を含む資本合計（Equity）
+      en: Total equity including non-controlling interests (Equity)
+  - name: owners_equity
+    title:
+      ja: 自己資本
+      en: Owners' equity
+    description:
+      ja: 親会社の株主に帰属する持分。無ければ、資本合計から非支配持分を引いた値
+      en: Equity attributable to owners of the parent. If absent, total equity less non-controlling interests
+  - name: cash_and_equivalents
+    title:
+      ja: 現金及び現金同等物
+      en: Cash and cash equivalents
+  - name: total_issued_shares
+    title:
+      ja: 発行済株式数
+      en: Number of issued shares
+    description:
+      ja: NumberOfSharesIssued
+      en: NumberOfSharesIssued
+  - name: revenue
+    title:
+      ja: 売上高
+      en: Revenue
+    description:
+      ja: Revenue。無ければ RevenueFromContractsWithCustomers、RevenueAndOperatingIncome の順。銀行や投資会社の多くは NULL
+      en: Revenue, or RevenueFromContractsWithCustomers, then RevenueAndOperatingIncome if absent. NULL for most banks and investment companies
+  - name: cost_of_sales
+    title:
+      ja: 売上原価
+      en: Cost of sales
+  - name: gross_profit
+    title:
+      ja: 売上総利益
+      en: Gross profit
+  - name: sga_expenses
+    title:
+      ja: 販売費及び一般管理費
+      en: Selling, general and administrative expenses
+  - name: operating_income
+    title:
+      ja: 営業利益
+      en: Operating income
+    description:
+      ja: ProfitLossFromOperatingActivities。IFRS は 2026 年まで営業利益の範囲を決めていないので、会社ごとに範囲が違います
+      en: ProfitLossFromOperatingActivities. Until 2026 IFRS does not define operating profit, so its scope differs by company
+  - name: profit_before_tax
+    title:
+      ja: 税引前利益
+      en: Profit before tax
+  - name: net_income
+    title:
+      ja: 純利益
+      en: Net income
+    description:
+      ja: 親会社の株主に帰属する純利益。無ければ非支配持分を含む ProfitLoss
+      en: Net income attributable to owners of the parent. If absent, ProfitLoss including non-controlling interests
+  - name: operating_cash_flow
+    title:
+      ja: 営業キャッシュフロー
+      en: Operating cash flow
+  - name: investing_cash_flow
+    title:
+      ja: 投資キャッシュフロー
+      en: Investment cash flow
+  - name: financing_cash_flow
+    title:
+      ja: 財務キャッシュフロー
+      en: Financing cash flow
+  - name: capital_expenditure
+    title:
+      ja: 設備投資
+      en: Capital investment
+    description:
+      ja: 有形固定資産の取得による支出。正の値
+      en: Purchase of property, plant and equipment. Positive value
+  - name: depreciation
+    title:
+      ja: 減価償却費
+      en: Depreciation expense
+  - name: research_and_development_expenses
+    title:
+      ja: 研究開発費
+      en: Research and development expenses
+    description:
+      ja: ResearchAndDevelopmentExpense
+      en: ResearchAndDevelopmentExpense
+  - name: basic_eps
+    title:
+      ja: 1 株当たり純利益
+      en: Basic earnings per share
+    description:
+      ja: 希薄化前。currency 建て
+      en: Before dilution, in currency
+  - name: operating_margin
+    title:
+      ja: 営業利益率
+      en: Operating margin
+    description:
+      ja: operating_income / revenue
+      en: operating_income / revenue
+  - name: roe
+    title:
+      ja: ROE
+      en: ROE
+    description:
+      ja: net_income / 期首と期末の owners_equity の平均
+      en: net_income / average of owners_equity at the beginning and end of the period
+  - name: roa
+    title:
+      ja: ROA
+      en: ROA
+    description:
+      ja: net_income / 期首と期末の total_assets の平均
+      en: net_income / average of total_assets at the beginning and end of the period
+  - name: equity_ratio
+    title:
+      ja: 自己資本比率
+      en: Equity ratio
+    description:
+      ja: owners_equity / total_assets
+      en: owners_equity / total_assets
+  - name: revenue_growth
+    title:
+      ja: 増収率
+      en: Revenue growth rate
+    description:
+      ja: revenue / 前期の revenue - 1。前期の値は同じ書類のもの
+      en: revenue / previous period's revenue - 1. The previous period value is from the same document
+  - name: filing_id
+    title:
+      ja: 報告書の ID
+      en: Filing ID
+    description:
+      ja: 配布元が付けた ID。LEI・期末・国などをつないだもの。filings と結合します
+      en: ID assigned by the source, combining the LEI, period end, country and so on. Joins to filings
+  - name: source_url
+    title:
+      ja: 報告書のページ
+      en: Filing page

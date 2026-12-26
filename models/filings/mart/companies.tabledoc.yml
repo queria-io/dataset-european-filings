@@ -1,0 +1,54 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: 会社
+  en: Companies
+description:
+  ja: |-
+    欧州の取引所に上場し、年次報告書を XBRL で出している会社の一覧です。1 行が 1 社です。社債だけを上場している会社も含みます。
+  en: |-
+    Companies listed in Europe that publish annual reports in XBRL. One row is one company. Companies that have only debt securities listed are also included.
+primary_key: [lei]
+sources: [esef-index, xbrl-json]
+columns:
+  - name: lei
+    title:
+      ja: LEI
+      en: LEI
+    description:
+      ja: 会社の ID。20 桁の取引主体識別子
+      en: 20-character Legal Entity Identifier of the company
+  - name: name
+    title:
+      ja: 会社名
+      en: Company name
+    description:
+      ja: 最後に登録された報告書の会社の名前。その国の文字で書かれていることがあります
+      en: Company name of the most recently added report. It may be written in the local script
+  - name: country_code
+    title:
+      ja: 国
+      en: Country
+    description:
+      ja: 報告書を届け出た国（ISO 3166-1 の 2 文字）。本社や登記の国とは違うことがあります
+      en: Country where the report was filed (2 letters of ISO 3166-1). It can differ from the country of the head office or registration
+    entity: country
+    dimension: categorical
+  - name: filing_count
+    title:
+      ja: 報告書の数
+      en: Number of filings
+  - name: first_period_end
+    title:
+      ja: 最初の期末
+      en: First period end
+  - name: latest_period_end
+    title:
+      ja: 最新の期末
+      en: Latest period end
+    description:
+      ja: 値を取得済みの報告書のうち、最も新しい期末
+      en: Latest period end among the reports whose values have been retrieved
+  - name: source_url
+    title:
+      ja: 会社のページ
+      en: Company page
