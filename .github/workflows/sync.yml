@@ -21,6 +21,7 @@ jobs:
     uses: queria-io/dataset-shared/.github/workflows/sync.yml@main
     with:
       dataset_name: european_filings
+      create_dataset: public
       # 120 分（EUROPEAN_FILINGS_MAX_MINUTES）を超えたら、残りの報告書を次の回に回す
       timeout_minutes: 180
     secrets:
