@@ -37,3 +37,7 @@ LIMIT 20
 ## 出典と利用条件
 
 [filings.xbrl.org](https://filings.xbrl.org/)（XBRL International）のデータを加工して作成しています。配布元は、データの使い方に現時点で制限は無いとしています（[About](https://filings.xbrl.org/about.html)、2026-12-26 確認）。XBRL International がこのデータセットを支援・承認しているものではありません。
+
+## ライセンス
+
+このリポジトリのコードのライセンスは [MIT](LICENSE.md) です。データには適用されません。データの利用条件は、出典の説明を確認してください。
