@@ -20,6 +20,7 @@
 with facts as (
     select
         a.filing_id,
+        f.is_separate,
         i.item,
         i.priority,
         f.unit,
@@ -31,10 +32,9 @@ with facts as (
             when f.period_end between a.period_end - 400 and a.period_end - 330 then 'prior'
         end as period,
         date_diff('day', f.period_start, f.period_end) as days
-    from {{ ref('stg_company_facts') }} as f
+    from {{ ref('int_statement_facts') }} as f
     inner join {{ ref('filings') }} as a using (filing_id)
     inner join {{ ref('financial_items') }} as i on f.taxonomy = i.taxonomy and f.tag = i.tag
-    where f.dimensions is null
 ),
 
 currencies as (
@@ -54,6 +54,7 @@ picked as (
         f.filing_id,
         f.item,
         f.period,
+        bool_or(f.is_separate) as is_separate,
         -- 同じ科目・同じ期間に丸めの違う値があるときは、細かいほう。decimals が無い値は丸めていない
         {% for column in ['value', 'period_start'] %}
         arg_min(
@@ -78,6 +79,7 @@ picked as (
 wide as (
     select
         filing_id,
+        bool_or(is_separate) as is_separate,
         min(period_start) filter (where item = 'revenue' and period = 'current') as revenue_period_start,
         min(period_start) filter (where period = 'current') as any_period_start,
         {% for item in instants + durations + helpers %}
@@ -118,6 +120,7 @@ select
     coalesce(w.revenue_period_start, w.any_period_start) as period_start,
     a.period_end,
     'ifrs-full' as accounting_standard,
+    if(w.is_separate, false, null) as is_consolidated,
     u.currency,
     {% for item in instants + durations %}
     w.{{ item }},

@@ -3,9 +3,8 @@
 
 with balance_sheet as (
     select filing_id, max(period_end) as period_end
-    from {{ ref('stg_company_facts') }}
-    where taxonomy = 'ifrs-full' and tag in ('Assets', 'EquityAndLiabilities', 'Equity')
-      and dimensions is null and period_start is null
+    from {{ ref('int_statement_facts') }}
+    where tag in ('Assets', 'EquityAndLiabilities', 'Equity') and period_start is null
     group by filing_id
 )
 
