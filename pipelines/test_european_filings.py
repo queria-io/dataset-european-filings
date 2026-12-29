@@ -41,6 +41,8 @@ class EuropeanFilingsTest(unittest.TestCase):
                 "1": fact("6949000000.0"),
                 "2": fact("5", concept="abc:TicketSales", **{"abc:Axis": "abc:Member", "noteId": "n1"}),
                 "3": fact(None),
+                "5": fact("(ixTransformValueError)"),
+                "6": {"dimensions": fact("1")["dimensions"]},
                 "4": {"value": "text", "dimensions": {"concept": "ifrs-full:Note", "period": "2026-01-01T00:00:00"}},
             },
         }

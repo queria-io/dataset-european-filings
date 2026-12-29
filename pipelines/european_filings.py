@@ -139,12 +139,21 @@ def period(text: str) -> tuple[date | None, date]:
     return (datetime.fromisoformat(start).date() if start else None), last.date()
 
 
+def number(text: str | None) -> float | None:
+    """数値。値が無いものと、配布元が変換に失敗して (ixTransformValueError) と書いたものは None。"""
+    try:
+        return None if text is None else float(text)
+    except ValueError:
+        return None
+
+
 def fact_rows(document: dict) -> Iterator[dict]:
-    """数値の値だけを取り出す。文章の値と、空の値は含めない。"""
+    """数値の値だけを取り出す。文章の値、空の値、数値として読めない値は含めない。"""
     namespaces = document["documentInfo"]["namespaces"]
     for fact in document["facts"].values():
         dimensions = fact["dimensions"]
-        if "unit" not in dimensions or fact["value"] is None or "period" not in dimensions:
+        value = number(fact.get("value")) if "unit" in dimensions and "period" in dimensions else None
+        if value is None:
             continue
         uri, tag = qualified(dimensions["concept"], namespaces)
         start, end = period(dimensions["period"])
@@ -155,7 +164,7 @@ def fact_rows(document: dict) -> Iterator[dict]:
             "unit": unit_name(dimensions["unit"], namespaces),
             "period_start": start,
             "period_end": end,
-            "value": float(fact["value"]),
+            "value": value,
             "decimals": fact.get("decimals"),
             "dimensions": json.dumps(rest, ensure_ascii=False, sort_keys=True) if rest else None,
         }

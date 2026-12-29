@@ -57,6 +57,13 @@ columns:
       ja: すべて ifrs-full（IFRS）。us_filings の company_financials と同じ書き方
       en: Always ifrs-full (IFRS), written the same way as in company_financials of us_filings
     dimension: categorical
+  - name: is_consolidated
+    title:
+      ja: 連結決算か
+      en: Is consolidated
+    description:
+      ja: 会社が親会社だけの決算と示した報告書は false。ほかは、連結かどうかが報告書のデータから分からないため NULL
+      en: False when the company marked the report as separate financial statements. NULL otherwise, because the report data do not say whether they are consolidated
   - name: currency
     title:
       ja: 通貨
