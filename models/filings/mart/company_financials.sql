@@ -32,7 +32,7 @@ with facts as (
             when f.period_end between a.period_end - 400 and a.period_end - 330 then 'prior'
         end as period,
         date_diff('day', f.period_start, f.period_end) as days
-    from {{ ref('stg_statement_facts') }} as f
+    from {{ ref('int_statement_facts') }} as f
     inner join {{ ref('filings') }} as a using (filing_id)
     inner join {{ ref('financial_items') }} as i on f.taxonomy = i.taxonomy and f.tag = i.tag
 ),

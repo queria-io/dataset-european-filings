@@ -3,7 +3,7 @@
 
 with balance_sheet as (
     select filing_id, max(period_end) as period_end
-    from {{ ref('stg_statement_facts') }}
+    from {{ ref('int_statement_facts') }}
     where tag in ('Assets', 'EquityAndLiabilities', 'Equity') and period_start is null
     group by filing_id
 )
