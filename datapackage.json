@@ -1,0 +1,110 @@
+{
+  "name": "european_filings",
+  "title": {
+    "ja": "欧州企業の年次報告書",
+    "en": "European Company Annual Reports"
+  },
+  "description": {
+    "ja": "英国・フランス・北欧など 27 か国の上場企業が、XBRL で出した年次報告書の財務の値です。会社の一覧・報告書の一覧・XBRL の値と、売上高や利益などを 1 行に並べた年次の財務の表があります。\n\n2020 年以降の報告書が中心です。ドイツとアイルランドは配布元が収録していません。ウクライナの報告書は、上場していない会社が大半のため含めていません。\n\n出典：filings.xbrl.org（XBRL International）のデータを加工して作成。XBRL International がこのデータセットを支援・承認しているものではありません",
+    "en": "Financial values from annual reports published in XBRL by listed companies in 27 countries, including the United Kingdom, France and the Nordic countries. It has a list of companies, a list of reports, the XBRL facts, and annual financials with revenue, profit and other items in one row.\n\nMost reports are from 2020 onward. Germany and Ireland are not covered by the source. Reports from Ukraine are left out because most of the companies are not listed.\n\nSource: Created by processing data from filings.xbrl.org (XBRL International). XBRL International does not support or endorse this dataset"
+  },
+  "topics": [
+    "ESEF",
+    "UKSEF",
+    "XBRL",
+    "IFRS",
+    "欧州株",
+    "英国企業",
+    "年次報告書",
+    "財務諸表",
+    "決算",
+    "売上高",
+    "純利益",
+    "LEI"
+  ],
+  "synonyms": [
+    "ESEF",
+    "欧州企業",
+    "ヨーロッパ企業",
+    "英国株",
+    "フランス企業",
+    "IFRS",
+    "年次報告書",
+    "財務",
+    "決算",
+    "annual report"
+  ],
+  "language": "en",
+  "licenses": [
+    {
+      "id": "filings-xbrl-org-terms",
+      "title": "filings.xbrl.org Terms of use",
+      "url": "https://filings.xbrl.org/about.html",
+      "commercial_use": true,
+      "share_alike": false,
+      "attribution_required": false
+    }
+  ],
+  "sources": [
+    {
+      "id": "esef-index",
+      "title": "filings.xbrl.org の報告書の索引",
+      "url": "https://filings.xbrl.org/docs/api"
+    },
+    {
+      "id": "xbrl-json",
+      "title": "filings.xbrl.org の xBRL-JSON",
+      "url": "https://filings.xbrl.org/"
+    }
+  ],
+  "contributors": [
+    {
+      "id": "xbrl-international",
+      "title": "XBRL International",
+      "url": "https://www.xbrl.org/",
+      "roles": [
+        "distributor"
+      ]
+    }
+  ],
+  "temporal_coverage": {
+    "start": "2018-06-30"
+  },
+  "spatial_coverage": [
+    "GB",
+    "FR",
+    "IT",
+    "ES",
+    "NL",
+    "BE",
+    "LU",
+    "AT",
+    "PT",
+    "GR",
+    "CY",
+    "MT",
+    "DK",
+    "SE",
+    "NO",
+    "FI",
+    "IS",
+    "PL",
+    "CZ",
+    "SK",
+    "HU",
+    "SI",
+    "HR",
+    "RO",
+    "EE",
+    "LV",
+    "LT"
+  ],
+  "update_frequency": "daily",
+  "$schema": "https://fdl.queria.io/schemas/dataset/v1.json",
+  "fdl:id": "01a2d319-1b5d-766b-b971-e8a3bc1a3e18",
+  "repository": "https://github.com/queria-io/dataset-european-filings",
+  "fdl:dbt": {
+    "manifest": "target/manifest.json",
+    "sql": true
+  }
+}
